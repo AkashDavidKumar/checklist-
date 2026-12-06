@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f172a">
+  <title>SpendSync | Development Progress</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1120;
+      --panel: #111c30;
+      --panel-2: #17243a;
+      --border: #26364f;
+      --text: #e8eef8;
+      --muted: #9aabc2;
+      --accent: #60a5fa;
+      --green: #34d399;
+      --track: #26364f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 36px 18px;
+      background: radial-gradient(ellipse at top, #172943 0, var(--bg) 58%);
+      color: var(--text);
+      font: 15px/1.6 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    .container { width: min(980px, 100%); margin: 0 auto; }
+    header { margin-bottom: 28px; }
+    .eyebrow {
+      color: var(--green); font-size: .75rem; font-weight: 800;
+      letter-spacing: .16em; text-transform: uppercase;
+    }
+    h1 { margin: 8px 0 6px; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; }
+    .subtitle { color: var(--muted); margin: 0; }
+    .overview {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 14px; margin: 26px 0;
+    }
+    .stat, .milestone-card {
+      background: linear-gradient(145deg, var(--panel-2), var(--panel));
+      border: 1px solid var(--border); border-radius: 16px;
+    }
+    .stat { padding: 18px; }
+    .stat-label { color: var(--muted); font-size: .82rem; }
+    .stat-value { display: block; font-size: 1.8rem; font-weight: 800; margin-top: 3px; }
+    .section-heading {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin: 30px 0 12px;
+    }
+    h2 { font-size: 1.25rem; margin: 0; }
+    .section-percent { color: var(--green); font-weight: 800; font-variant-numeric: tabular-nums; }
+    .milestone-card { padding: 20px; margin-bottom: 16px; }
+    .progress-meta {
+      display: flex; justify-content: space-between; gap: 12px;
+      color: var(--muted); font-size: .85rem; margin: 12px 0 8px;
+    }
+    .progress-track {
+      height: 10px; overflow: hidden; border-radius: 99px; background: var(--track);
+    }
+    .progress-fill {
+      height: 100%; width: 0; border-radius: inherit;
+      background: linear-gradient(90deg, #3b82f6, #34d399);
+      transition: width .25s ease;
+    }
+    .milestones { list-style: none; padding: 0; margin: 18px 0 0; }
+    .milestones li {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 11px 0; border-top: 1px solid rgba(154,171,194,.12);
+    }
+    .milestones input {
+      width: 18px; height: 18px; margin: 3px 0 0;
+      accent-color: var(--green); flex: 0 0 auto; cursor: pointer;
+    }
+    .milestones label { cursor: pointer; flex: 1; }
+    .milestones input:checked + label { color: #8fa1b8; text-decoration: line-through; }
+    .status {
+      flex: 0 0 auto; color: var(--muted); font-size: .72rem;
+      border: 1px solid var(--border); border-radius: 99px;
+      padding: 2px 8px; white-space: nowrap;
+    }
+    .status.done { color: var(--green); border-color: rgba(52,211,153,.35); }
+    .status.progress { color: #fbbf24; border-color: rgba(251,191,36,.35); }
+    .note { color: var(--muted); font-size: .82rem; margin: 18px 2px 0; }
+    footer { color: var(--muted); text-align: center; font-size: .8rem; margin-top: 32px; }
+    @media (max-width: 640px) {
+      body { padding: 26px 14px; }
+      .overview { grid-template-columns: 1fr; gap: 10px; }
+      .stat { padding: 14px 16px; }
+      .stat-value { font-size: 1.5rem; }
+      .milestone-card { padding: 16px; }
+      .milestones li { flex-wrap: wrap; }
+      .status { margin-left: 30px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="eyebrow">Project development tracker</div>
+      <h1>SpendSync</h1>
+      <p class="subtitle">Backend and Android application milestones</p>
+    </header>
+
+    <section class="overview" aria-label="Overall project progress">
+      <div class="stat">
+        <span class="stat-label">Overall progress</span>
+        <strong class="stat-value" id="overall-percent">33%</strong>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Completed milestones</span>
+        <strong class="stat-value" id="completed-count">7 / 21</strong>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Remaining milestones</span>
+        <strong class="stat-value" id="remaining-count">14</strong>
+      </div>
+    </section>
+
+    <section aria-labelledby="backend-title">
+      <div class="section-heading">
+        <h2 id="backend-title">Backend milestones</h2>
+        <span class="section-percent" id="backend-percent">45%</span>
+      </div>
+      <div class="milestone-card" data-group="backend">
+        <div class="progress-meta">
+          <span id="backend-count">5 of 11 completed</span>
+          <span>Backend progress</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="Backend progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="45" id="backend-bar">
+          <div class="progress-fill" id="backend-fill" style="width:45%"></div>
+        </div>
+        <ul class="milestones">
+          <li><input id="b1" type="checkbox" checked><label for="b1">Project foundation</label><span class="status done">Completed</span></li>
+          <li><input id="b2" type="checkbox" checked><label for="b2">Authentication</label><span class="status done">Completed</span></li>
+          <li><input id="b3" type="checkbox" checked><label for="b3">Transaction APIs</label><span class="status done">Implemented</span></li>
+          <li><input id="b4" type="checkbox" checked><label for="b4">Account management</label><span class="status done">Completed</span></li>
+          <li><input id="b5" type="checkbox" checked><label for="b5">Category management</label><span class="status done">Completed</span></li>
+          <li><input id="b6" type="checkbox"><label for="b6">Transaction-category integration</label><span class="status progress">In progress</span></li>
+          <li><input id="b7" type="checkbox"><label for="b7">Budgets and recurring transactions</label><span class="status">Pending</span></li>
+          <li><input id="b8" type="checkbox"><label for="b8">Dashboard and reports</label><span class="status">Pending</span></li>
+          <li><input id="b9" type="checkbox"><label for="b9">Import/export</label><span class="status">Pending</span></li>
+          <li><input id="b10" type="checkbox"><label for="b10">Preferences and notifications</label><span class="status">Pending</span></li>
+          <li><input id="b11" type="checkbox"><label for="b11">Final integration and security testing</label><span class="status">Pending</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="android-title">
+      <div class="section-heading">
+        <h2 id="android-title">Android milestones</h2>
+        <span class="section-percent" id="android-percent">20%</span>
+      </div>
+      <div class="milestone-card" data-group="android">
+        <div class="progress-meta">
+          <span id="android-count">2 of 10 completed</span>
+          <span>Android progress</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="Android progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20" id="android-bar">
+          <div class="progress-fill" id="android-fill" style="width:20%"></div>
+        </div>
+        <ul class="milestones">
+          <li><input id="a1" type="checkbox" checked><label for="a1">Android Studio setup</label><span class="status done">Completed</span></li>
+          <li><input id="a2" type="checkbox" checked><label for="a2">Native Java starter project</label><span class="status done">Completed</span></li>
+          <li><input id="a3" type="checkbox"><label for="a3">API connection</label><span class="status">Pending</span></li>
+          <li><input id="a4" type="checkbox"><label for="a4">Login and registration</label><span class="status">Pending</span></li>
+          <li><input id="a5" type="checkbox"><label for="a5">Dashboard and transactions</label><span class="status">Pending</span></li>
+          <li><input id="a6" type="checkbox"><label for="a6">Accounts, categories and budgets</label><span class="status">Pending</span></li>
+          <li><input id="a7" type="checkbox"><label for="a7">Reports and settings</label><span class="status">Pending</span></li>
+          <li><input id="a8" type="checkbox"><label for="a8">Automatic payment capture</label><span class="status">Pending</span></li>
+          <li><input id="a9" type="checkbox"><label for="a9">Final testing and release</label><span class="status">Pending</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <p class="note">Tip: Tick a milestone to update the progress bars and percentages. Your selections are saved in this browser only. To update the official GitHub tracker for everyone, commit and push the changed HTML file.</p>
+    <footer>SpendSync · Development progress</footer>
+  </main>
+
+  <script>
+    (() => {
+      const groups = {
+        backend: Array.from(document.querySelectorAll('[id^="b"]')).filter(el => el.type === "checkbox"),
+        android: Array.from(document.querySelectorAll('[id^="a"]')).filter(el => el.type === "checkbox")
+      };
+
+      function updateGroup(name) {
+        const items = groups[name];
+        const completed = items.filter(item => item.checked).length;
+        const total = items.length;
+        const percent = Math.round((completed / total) * 100);
+
+        document.getElementById(`${name}-percent`).textContent = `${percent}%`;
+        document.getElementById(`${name}-count`).textContent = `${completed} of ${total} completed`;
+        document.getElementById(`${name}-fill`).style.width = `${percent}%`;
+        document.getElementById(`${name}-bar`).setAttribute("aria-valuenow", percent);
+
+        items.forEach(item => {
+          const status = item.parentElement.querySelector(".status");
+          if (item.checked) {
+            status.textContent = "Completed";
+            status.className = "status done";
+          } else if (name === "backend" && item.id === "b6") {
+            status.textContent = "In progress";
+            status.className = "status progress";
+          } else {
+            status.textContent = "Pending";
+            status.className = "status";
+          }
+        });
+      }
+
+      function updateOverall() {
+        const all = [...groups.backend, ...groups.android];
+        const completed = all.filter(item => item.checked).length;
+        const total = all.length;
+        document.getElementById("overall-percent").textContent =
+          `${Math.round((completed / total) * 100)}%`;
+        document.getElementById("completed-count").textContent = `${completed} / ${total}`;
+        document.getElementById("remaining-count").textContent = total - completed;
+      }
+
+      Object.entries(groups).forEach(([name, items]) => {
+        items.forEach(item => {
+          const saved = localStorage.getItem(`spendsync-${item.id}`);
+          if (saved !== null) item.checked = saved === "true";
+          item.addEventListener("change", () => {
+            localStorage.setItem(`spendsync-${item.id}`, String(item.checked));
+            updateGroup(name);
+            updateOverall();
+          });
+        });
+        updateGroup(name);
+      });
+      updateOverall();
+    })();
+  </script>
+</body>
+</html>
