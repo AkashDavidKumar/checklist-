@@ -65,7 +65,8 @@
       background: linear-gradient(90deg, #3b82f6, #34d399);
       transition: width .25s ease;
     }
-    .milestones { list-style: none; padding: 0; margin: 18px 0 0; }
+    .phase-title { margin: 24px 0 4px; font-size: 1rem; color: #bfdbfe; }
+    .milestones { list-style: none; padding: 0; margin: 10px 0 0; }
     .milestones li {
       display: flex; align-items: flex-start; gap: 12px;
       padding: 11px 0; border-top: 1px solid rgba(154,171,194,.12);
@@ -75,6 +76,7 @@
       accent-color: var(--green); flex: 0 0 auto; cursor: pointer;
     }
     .milestones label { cursor: pointer; flex: 1; }
+    .task-description { display: block; color: var(--muted); font-size: .86rem; margin-top: 3px; line-height: 1.5; }
     .milestones input:checked + label { color: #8fa1b8; text-decoration: line-through; }
     .status {
       flex: 0 0 auto; color: var(--muted); font-size: .72rem;
@@ -101,21 +103,21 @@
     <header>
       <div class="eyebrow">Project development tracker</div>
       <h1>SpendSync</h1>
-      <p class="subtitle">Backend and Android application milestones</p>
+      <p class="subtitle">Backend milestones and an eight-phase Android development roadmap</p>
     </header>
 
     <section class="overview" aria-label="Overall project progress">
       <div class="stat">
         <span class="stat-label">Overall progress</span>
-        <strong class="stat-value" id="overall-percent">33%</strong>
+        <strong class="stat-value" id="overall-percent">13%</strong>
       </div>
       <div class="stat">
         <span class="stat-label">Completed milestones</span>
-        <strong class="stat-value" id="completed-count">7 / 21</strong>
+        <strong class="stat-value" id="completed-count">10 / 77</strong>
       </div>
       <div class="stat">
         <span class="stat-label">Remaining milestones</span>
-        <strong class="stat-value" id="remaining-count">14</strong>
+        <strong class="stat-value" id="remaining-count">67</strong>
       </div>
     </section>
 
@@ -150,40 +152,122 @@
 
     <section aria-labelledby="android-title">
       <div class="section-heading">
-        <h2 id="android-title">Android milestones</h2>
-        <span class="section-percent" id="android-percent">20%</span>
+        <h2 id="android-title">Android development roadmap</h2>
+        <span class="section-percent" id="android-percent">8%</span>
       </div>
       <div class="milestone-card" data-group="android">
         <div class="progress-meta">
-          <span id="android-count">2 of 10 completed</span>
+          <span id="android-count">5 of 66 completed</span>
           <span>Android progress</span>
         </div>
-        <div class="progress-track" role="progressbar" aria-label="Android progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20" id="android-bar">
-          <div class="progress-fill" id="android-fill" style="width:20%"></div>
+        <div class="progress-track" role="progressbar" aria-label="Android progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="8" id="android-bar">
+          <div class="progress-fill" id="android-fill" style="width:8%"></div>
         </div>
+        <h3 class="phase-title">Project setup</h3>
         <ul class="milestones">
           <li><input id="a1" type="checkbox" checked><label for="a1">Android Studio setup</label><span class="status done">Completed</span></li>
           <li><input id="a2" type="checkbox" checked><label for="a2">Native Java starter project</label><span class="status done">Completed</span></li>
-          <li><input id="a3" type="checkbox"><label for="a3">API connection</label><span class="status">Pending</span></li>
-          <li><input id="a4" type="checkbox"><label for="a4">Login and registration</label><span class="status">Pending</span></li>
-          <li><input id="a5" type="checkbox"><label for="a5">Dashboard and transactions</label><span class="status">Pending</span></li>
-          <li><input id="a6" type="checkbox"><label for="a6">Accounts, categories and budgets</label><span class="status">Pending</span></li>
-          <li><input id="a7" type="checkbox"><label for="a7">Reports and settings</label><span class="status">Pending</span></li>
-          <li><input id="a8" type="checkbox"><label for="a8">Automatic payment capture</label><span class="status">Pending</span></li>
-          <li><input id="a9" type="checkbox"><label for="a9">Final testing and release</label><span class="status">Pending</span></li>
+        </ul>
+        <h3 class="phase-title">Phase 1 — Core functionality</h3>
+        <ul class="milestones">
+          <li><input id="a3" type="checkbox" checked><label for="a3"><strong>Dashboard data</strong><span class="task-description">Verify real account balances, income, expenses, budgets and transactions.</span></label><span class="status done" data-initial-status="Foundation completed">Foundation completed</span></li>
+          <li><input id="a4" type="checkbox"><label for="a4"><strong>Account management</strong><span class="task-description">Add, edit, delete and manage multiple bank accounts.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+          <li><input id="a5" type="checkbox"><label for="a5"><strong>Transaction management</strong><span class="task-description">Add, edit, delete, filter and view transaction details.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+          <li><input id="a6" type="checkbox"><label for="a6"><strong>Category management</strong><span class="task-description">Manage income and expense categories, including custom categories.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+          <li><input id="a7" type="checkbox"><label for="a7"><strong>Budget management</strong><span class="task-description">Create monthly budgets, set category limits and track spending.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+          <li><input id="a8" type="checkbox"><label for="a8"><strong>Recurring transactions</strong><span class="task-description">Manage regular income and expenses, including their schedules.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+          <li><input id="a9" type="checkbox"><label for="a9"><strong>Reports and analytics</strong><span class="task-description">Monthly summaries, spending breakdowns, savings and financial trends.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+        </ul>
+        <h3 class="phase-title">Phase 2 — Automatic transaction tracking</h3>
+        <ul class="milestones">
+          <li><input id="a10" type="checkbox"><label for="a10"><strong>Notification access</strong><span class="task-description">Request Android notification access with clear user permission.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+          <li><input id="a11" type="checkbox"><label for="a11"><strong>Notification monitoring</strong><span class="task-description">Detect transaction notifications from supported payment applications.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+          <li><input id="a12" type="checkbox"><label for="a12"><strong>Bank SMS monitoring</strong><span class="task-description">Read eligible transaction SMS messages with the necessary permissions and Play Store policy considerations.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+          <li><input id="a13" type="checkbox"><label for="a13"><strong>Payment application recognition</strong><span class="task-description">Identify transactions from Google Pay, PhonePe, Paytm, Navi, SuperMoney and other supported apps.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+          <li><input id="a14" type="checkbox"><label for="a14"><strong>Automatic transaction extraction</strong><span class="task-description">Extract amount, date, merchant, transaction type and account information.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+          <li><input id="a15" type="checkbox"><label for="a15"><strong>Automatic categorisation</strong><span class="task-description">Categorise transactions based on merchant names and transaction descriptions.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+          <li><input id="a16" type="checkbox"><label for="a16"><strong>Duplicate transaction detection</strong><span class="task-description">Prevent the same transaction from being recorded more than once.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+          <li><input id="a17" type="checkbox"><label for="a17"><strong>Transaction confirmation and correction</strong><span class="task-description">Allow users to review, edit or reject automatically detected transactions.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+        </ul>
+        <h3 class="phase-title">Phase 3 — Account and financial intelligence</h3>
+        <ul class="milestones">
+          <li><input id="a18" type="checkbox"><label for="a18"><strong>Multiple bank account support</strong><span class="task-description">Manage several bank accounts independently.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+          <li><input id="a19" type="checkbox"><label for="a19"><strong>Account balance management</strong><span class="task-description">Track opening balances, current balances and adjustments.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+          <li><input id="a20" type="checkbox"><label for="a20"><strong>Account reconciliation</strong><span class="task-description">Compare recorded transactions with actual bank statements.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+          <li><input id="a21" type="checkbox"><label for="a21"><strong>Transfers between accounts</strong><span class="task-description">Record money transferred between the user's own accounts without counting it as income or expense.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+          <li><input id="a22" type="checkbox"><label for="a22"><strong>Refund and reversal management</strong><span class="task-description">Correctly handle refunds, reversed payments and failed transactions.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+          <li><input id="a23" type="checkbox"><label for="a23"><strong>Cash transaction management</strong><span class="task-description">Track cash income, expenses and withdrawals.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+          <li><input id="a24" type="checkbox"><label for="a24"><strong>Financial overview</strong><span class="task-description">Calculate total income, expenditure, savings and net cash flow.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+        </ul>
+        <h3 class="phase-title">Phase 4 — Budgeting and savings</h3>
+        <ul class="milestones">
+          <li><input id="a25" type="checkbox"><label for="a25"><strong>Monthly budget creation</strong><span class="task-description">Set an overall monthly spending limit.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+          <li><input id="a26" type="checkbox"><label for="a26"><strong>Category-wise budgets</strong><span class="task-description">Set individual limits for food, travel, shopping, bills and other categories.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+          <li><input id="a27" type="checkbox"><label for="a27"><strong>Budget progress tracking</strong><span class="task-description">Show spent amount, remaining amount and percentage used.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+          <li><input id="a28" type="checkbox"><label for="a28"><strong>Budget alerts</strong><span class="task-description">Notify users when spending approaches or exceeds a limit.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+          <li><input id="a29" type="checkbox"><label for="a29"><strong>Savings goals</strong><span class="task-description">Create goals for purchases, emergency funds and other savings.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+          <li><input id="a30" type="checkbox"><label for="a30"><strong>Savings tracking</strong><span class="task-description">Track progress towards each savings goal.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+          <li><input id="a31" type="checkbox"><label for="a31"><strong>Monthly financial comparison</strong><span class="task-description">Compare spending and savings across different months.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+        </ul>
+        <h3 class="phase-title">Phase 5 — Reports, export and import</h3>
+        <ul class="milestones">
+          <li><input id="a32" type="checkbox"><label for="a32"><strong>Daily reports</strong><span class="task-description">View daily income and expenses.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+          <li><input id="a33" type="checkbox"><label for="a33"><strong>Weekly reports</strong><span class="task-description">Analyse weekly spending patterns.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+          <li><input id="a34" type="checkbox"><label for="a34"><strong>Monthly reports</strong><span class="task-description">View detailed monthly financial summaries.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+          <li><input id="a35" type="checkbox"><label for="a35"><strong>Yearly reports</strong><span class="task-description">Understand yearly income, expenses and savings.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+          <li><input id="a36" type="checkbox"><label for="a36"><strong>Category-wise analytics</strong><span class="task-description">Identify where money is being spent.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+          <li><input id="a37" type="checkbox"><label for="a37"><strong>CSV import</strong><span class="task-description">Import transaction histories from supported bank and payment app exports.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+          <li><input id="a38" type="checkbox"><label for="a38"><strong>CSV export</strong><span class="task-description">Export transaction histories for external use.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+          <li><input id="a39" type="checkbox"><label for="a39"><strong>Financial statement generation</strong><span class="task-description">Generate downloadable financial summaries.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+        </ul>
+        <h3 class="phase-title">Phase 6 — Notifications and reminders</h3>
+        <ul class="milestones">
+          <li><input id="a40" type="checkbox"><label for="a40"><strong>Transaction notifications</strong><span class="task-description">Notify users when a new transaction is recorded.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+          <li><input id="a41" type="checkbox"><label for="a41"><strong>Budget notifications</strong><span class="task-description">Notify users when they approach their spending limits.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+          <li><input id="a42" type="checkbox"><label for="a42"><strong>Recurring payment reminders</strong><span class="task-description">Remind users about upcoming payments.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+          <li><input id="a43" type="checkbox"><label for="a43"><strong>Monthly summary notifications</strong><span class="task-description">Provide monthly financial summaries.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+          <li><input id="a44" type="checkbox"><label for="a44"><strong>Savings reminders</strong><span class="task-description">Remind users about their savings goals.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+          <li><input id="a45" type="checkbox"><label for="a45"><strong>Notification preferences</strong><span class="task-description">Allow users to control which notifications they receive.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+        </ul>
+        <h3 class="phase-title">Phase 7 — User management, privacy and security</h3>
+        <ul class="milestones">
+          <li><input id="a46" type="checkbox" checked><label for="a46"><strong>User registration and login</strong><span class="task-description">Secure account creation and authentication.</span></label><span class="status done" data-initial-status="Implemented">Implemented</span></li>
+          <li><input id="a47" type="checkbox" checked><label for="a47"><strong>Forgot password and reset password</strong><span class="task-description">Email OTP-based password recovery.</span></label><span class="status done" data-initial-status="Implemented">Implemented</span></li>
+          <li><input id="a48" type="checkbox"><label for="a48"><strong>Personal user profiles</strong><span class="task-description">Manage user information and account settings.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+          <li><input id="a49" type="checkbox"><label for="a49"><strong>Private financial data</strong><span class="task-description">Ensure each user can access only their own transactions, accounts and budgets.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+          <li><input id="a50" type="checkbox"><label for="a50"><strong>Multiple-user support</strong><span class="task-description">Support you and your friend with completely separate financial records.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+          <li><input id="a51" type="checkbox"><label for="a51"><strong>Secure token management</strong><span class="task-description">Maintain access and refresh tokens securely.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+          <li><input id="a52" type="checkbox"><label for="a52"><strong>Device management</strong><span class="task-description">Register devices and manage notification tokens.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+          <li><input id="a53" type="checkbox"><label for="a53"><strong>Logout and session management</strong><span class="task-description">Handle session expiry, token refresh and logout safely.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+          <li><input id="a54" type="checkbox"><label for="a54"><strong>Data backup and recovery</strong><span class="task-description">Protect financial records against accidental data loss.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+          <li><input id="a55" type="checkbox"><label for="a55"><strong>Security testing</strong><span class="task-description">Test API authorization, database isolation and sensitive-data handling.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+        </ul>
+        <h3 class="phase-title">Phase 8 — UI/UX redesign and final release</h3>
+        <ul class="milestones">
+          <li><input id="a56" type="checkbox"><label for="a56"><strong>Dashboard redesign</strong><span class="task-description">Improve layout, cards, charts and financial summaries.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+          <li><input id="a57" type="checkbox"><label for="a57"><strong>Navigation redesign</strong><span class="task-description">Create a consistent navigation experience.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+          <li><input id="a58" type="checkbox"><label for="a58"><strong>Account screens</strong><span class="task-description">Build polished account management screens.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+          <li><input id="a59" type="checkbox"><label for="a59"><strong>Transaction screens</strong><span class="task-description">Improve transaction lists, filters and details.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+          <li><input id="a60" type="checkbox"><label for="a60"><strong>Budget and savings screens</strong><span class="task-description">Create visual progress indicators and management screens.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+          <li><input id="a61" type="checkbox"><label for="a61"><strong>Reports and analytics UI</strong><span class="task-description">Add charts and interactive financial insights.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+          <li><input id="a62" type="checkbox"><label for="a62"><strong>Profile and settings UI</strong><span class="task-description">Improve profile, privacy and notification settings.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+          <li><input id="a63" type="checkbox"><label for="a63"><strong>Dark and light themes</strong><span class="task-description">Support both appearance modes.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+          <li><input id="a64" type="checkbox"><label for="a64"><strong>Performance optimisation</strong><span class="task-description">Improve loading speed, database performance and memory usage.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+          <li><input id="a65" type="checkbox"><label for="a65"><strong>Complete application testing</strong><span class="task-description">Test all features on physical Android devices.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
+          <li><input id="a66" type="checkbox"><label for="a66"><strong>Release APK</strong><span class="task-description">Generate the signed release APK and prepare the application for distribution.</span></label><span class="status" data-initial-status="Pending">Pending</span></li>
         </ul>
       </div>
     </section>
 
-    <p class="note">Tip: Tick a milestone to update the progress bars and percentages. Your selections are saved in this browser only. To update the official GitHub tracker for everyone, commit and push the changed HTML file.</p>
+    <p class="note">Tip: Tick a milestone to update all progress bars and percentages. Your selections are saved in this browser only. To update the official GitHub tracker for everyone, commit and push the changed HTML file.</p>
     <footer>SpendSync · Development progress</footer>
   </main>
 
   <script>
     (() => {
       const groups = {
-        backend: Array.from(document.querySelectorAll('[id^="b"]')).filter(el => el.type === "checkbox"),
-        android: Array.from(document.querySelectorAll('[id^="a"]')).filter(el => el.type === "checkbox")
+        backend: Array.from(document.querySelectorAll('.milestone-card[data-group="backend"] input[type="checkbox"]')),
+        android: Array.from(document.querySelectorAll('.milestone-card[data-group="android"] input[type="checkbox"]'))
       };
 
       function updateGroup(name) {
@@ -200,7 +284,7 @@
         items.forEach(item => {
           const status = item.parentElement.querySelector(".status");
           if (item.checked) {
-            status.textContent = "Completed";
+            status.textContent = status.dataset.initialStatus || "Completed";
             status.className = "status done";
           } else if (name === "backend" && item.id === "b6") {
             status.textContent = "In progress";
